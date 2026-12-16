@@ -139,6 +139,12 @@ section{padding:96px 0}
 .card .playbtn{position:absolute;inset:0;margin:auto;width:60px;height:60px;border-radius:50%;background:rgba(242,184,75,.92);color:#2a1306;display:grid;place-items:center;z-index:2;transform:scale(.6);opacity:0;transition:.3s}
 .card:hover .playbtn{transform:scale(1);opacity:1}
 .card.hide{display:none}
+/* kids corner */
+#kids .kids-box{border-radius:28px;padding:44px 28px 36px;background:linear-gradient(160deg,rgba(255,214,102,.14),rgba(127,216,198,.12) 55%,rgba(255,138,170,.12));border:1px solid rgba(255,214,102,.35)}
+#kids .sec-head h2{color:#ffd666}
+#kids .card{border-color:rgba(255,214,102,.35)}
+#kids .card .tag{background:rgba(255,214,102,.2);color:#ffd666;border-color:rgba(255,214,102,.5)}
+#kids .kids-emoji{font-size:2.2rem;letter-spacing:.3em;margin-bottom:6px}
 
 /* stories */
 .story{display:grid;grid-template-columns:300px 1fr;gap:56px;align-items:center;padding:44px 0;border-top:1px solid var(--line)}
@@ -609,6 +615,7 @@ html[data-lang="both"] .nav-links a.text .en{display:none}
     </a>
     <nav class="nav-links">
       <a class="text" href="#reels"><span class="hi">रील्स</span><span class="en">Reels</span></a>
+      <a class="text" href="#kids"><span class="hi">बच्चों का कोना</span><span class="en">Kids</span></a>
       <a class="text" href="#chalisa"><span class="hi">चालीसा</span><span class="en">Chalisa</span></a>
       <a class="text" href="#japa"><span class="hi">जप माला</span><span class="en">Japa</span></a>
       <a class="text" href="#games"><span class="hi">🎮 खेल</span><span class="en">Games</span></a>
@@ -622,6 +629,7 @@ html[data-lang="both"] .nav-links a.text .en{display:none}
   </div>
   <div class="menu" id="menu" role="menu">
     <a class="mi" href="#reels"><span class="ic">🎬</span><span class="tx"><span class="hi">रील्स</span><span class="en">Reels</span></span><span class="ar">→</span></a>
+    <a class="mi" href="#kids"><span class="ic">✏️</span><span class="tx"><span class="hi">बच्चों का कोना</span><span class="en">Kids Corner · Guppi Tuppi</span></span><span class="ar">→</span></a>
     <a class="mi" href="#stories"><span class="ic">📜</span><span class="tx"><span class="hi">कथाएँ</span><span class="en">Stories</span></span><span class="ar">→</span></a>
     <a class="mi" href="#chalisa"><span class="ic">📖</span><span class="tx"><span class="hi">हनुमान चालीसा</span><span class="en">Hanuman Chalisa</span></span><span class="ar">→</span></a>
     <a class="mi" href="#bajrang"><span class="ic">🏹</span><span class="tx"><span class="hi">बजरंग बाण</span><span class="en">Bajrang Baan</span></span><span class="ar">→</span></a>
@@ -692,6 +700,19 @@ html[data-lang="both"] .nav-links a.text .en{display:none}
       </div>
       <div class="filters" id="filters"></div>
       <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="kids" style="padding-top:20px">
+    <div class="wrap">
+      <div class="kids-box">
+        <div class="sec-head">
+          <div class="kids-emoji" aria-hidden="true">✏️🌈📚</div>
+          <h2><span class="hi">बच्चों का कोना · गुप्पी टुप्पी की दुनिया</span><span class="en">Kids Corner · Guppi Tuppi Ki Duniya</span></h2>
+          <p><span class="hi">गुप्पी और उसकी जादुई पेंसिल टुप्पी की मज़ेदार कहानियाँ, हर कहानी में एक सीख।</span> <span class="en">Fun stories of Guppi and his magic pencil Tuppi, each with a little lesson.</span></p>
+        </div>
+        <div class="grid" id="kidsGrid"></div>
+      </div>
     </div>
   </section>
 
@@ -1019,6 +1040,11 @@ const SITE = {
 };
 
 const REELS = [
+  {"id":"kharmas-shuru","deity":"festival","dur":"1:02","hi":"खरमास शुरू: एक महीने शुभ काम क्यों नहीं?","en":"Kharmas Begins: Why No Auspicious Work for a Month?","lineHi":"सूर्य के रथ में दो खर!","lineEn":"Two donkeys pulling the Sun's chariot!","descHi":"सूर्य देव के सातों घोड़े चलते-चलते प्यास से बेहाल हो गए। दया करके सूर्य देव ने उन्हें तालाब पर छोड़ा और रथ न रुके, इसलिए दो खर (गधे) जोत दिए। गधे धीरे चले, एक महीने सूर्य का तेज मंद रहा। यही है खरमास: शुभ काम रुकते हैं, पर दान, जप और सूर्य को अर्घ्य का महीना शुरू होता है।","descEn":"The Sun god's seven horses grew faint with thirst. Out of mercy he let them drink at a pond, and so his chariot would not stop, he yoked two donkeys (khar) instead. They walked slowly, and for a month the Sun's glow was dim. That is Kharmas: a pause for weddings and new beginnings, and a month for charity, chanting and offering water to the Sun."},
+  {"id":"hanuman-chalisa-din-1","deity":"hanuman","dur":"0:54","hi":"हनुमान चालीसा का अर्थ · दिन 1","en":"Hanuman Chalisa Explained · Day 1","lineHi":"भक्ति से पहले, मन की सफ़ाई!","lineEn":"Before devotion, clean the mind!","descHi":"चालीसा हनुमान जी से नहीं, गुरु के चरणों से शुरू होती है। \"श्रीगुरु चरन सरोज रज, निज मनु मुकुरु सुधारि\": गुरु के चरणों की धूल से मन रूपी दर्पण साफ़ करता हूँ, क्योंकि मैले दर्पण में भगवान नहीं दिखते। फिर श्री राम का निर्मल यश, जो धर्म, अर्थ, काम, मोक्ष चारों फल देता है।","descEn":"The Chalisa begins not with Hanuman but at the Guru's feet. With the dust of the Guru's lotus feet, Tulsidas cleans the mirror of his mind, because God cannot be seen in a dusty mirror. Then he sings Shri Ram's pure glory, which grants all four fruits of life. Day 1 of 40."},
+  {"id":"guppi-tuppi-daant-saaf-karo","deity":"kids","dur":"0:26","hi":"गुप्पी और टुप्पी: दाँत साफ़ करो","en":"Guppi & Tuppi: Brush Your Teeth","lineHi":"दाँतों में कीड़े!?","lineEn":"Germs in your teeth!?","descHi":"गुप्पी आज ब्रश नहीं करना चाहता था, पर टुप्पी ने दिखाया कि दाँतों में कौन छुपा है! ब्रश देखते ही दाँतों के दुश्मन भाग गए। सीख: दिन में दो बार ब्रश करो और खूब मुस्कुराओ।","descEn":"Guppi didn't want to brush today, until Tuppi showed him who was hiding in his teeth! One look at the brush and the germs ran away. Lesson: brush twice a day and keep smiling."},
+  {"id":"guppi-tuppi-se-miliye","deity":"kids","dur":"0:21","hi":"गुप्पी और टुप्पी से मिलिए!","en":"Meet Guppi and Tuppi!","lineHi":"टुप्पी बात भी करता है, और जादू भी करता है!","lineEn":"Tuppi talks, and Tuppi does magic!","descHi":"नमस्ते बच्चों! मिलिए गुप्पी से और उसकी जादुई, बात करने वाली पेंसिल टुप्पी से। अब हर दिन आएगी एक नई मज़ेदार कहानी!","descEn":"Hello kids! Meet Guppi and his magic talking pencil, Tuppi. A new fun story every day!"},
+  {"id":"tuppi-aur-fati-kitab","deity":"kids","dur":"1:16","hi":"टुप्पी और फटी किताब","en":"Tuppi and the Torn Book","lineHi":"मज़ाक नहीं, मदद करो!","lineEn":"Don't tease, help!","descHi":"राजू की किताब फटी थी, तो कुछ बच्चे उस पर हँसने लगे। तभी जादुई पेंसिल टुप्पी जाग उठा और उसने गुप्पी को सिखाया: किसी का मज़ाक नहीं उड़ाते, उसकी मदद करते हैं। गुप्पी ने अपनी किताबें राजू को दे दीं और सब पक्के दोस्त बन गए।","descEn":"Raju's book was torn and some children laughed at him. Then Tuppi the magic pencil woke up and taught Guppi: we don't tease, we help. Guppi shared his books with Raju and they all became best friends."},
   {"id": "char-dham-cinematic", "deity": "vishnu", "dur": "0:49", "hi": "भारत के 4 कोनों में 4 धाम", "en": "Char Dham: Four Corners of India", "lineHi": "चारों धाम, पूरे भारत की परिक्रमा!", "lineEn": "Four dhams, one sacred loop around India!", "descHi": "आदि शंकराचार्य जी ने उत्तर में बद्रीनाथ, पूर्व में पुरी, दक्षिण में रामेश्वरम और पश्चिम में द्वारका को जोड़कर पूरे भारत की एक पवित्र परिक्रमा बना दी। जय श्री हरि!", "descEn": "Adi Shankaracharya joined Badrinath in the north, Puri in the east, Rameswaram in the south and Dwarka in the west into one sacred loop around India. Jai Shri Hari!"},
   {"id": "char-dham-code", "deity": "vishnu", "dur": "0:49", "hi": "नक्शे पर चार धाम यात्रा", "en": "Char Dham Yatra on the Map", "lineHi": "उत्तर, पूर्व, दक्षिण, पश्चिम!", "lineEn": "North, East, South, West!", "descHi": "चमकते नक्शे पर देखिए चार धाम यात्रा: बद्रीनाथ से पुरी, रामेश्वरम और द्वारका तक।", "descEn": "Follow the Char Dham yatra on a glowing map of India: from Badrinath to Puri, Rameswaram and Dwarka."},
   {"id": "shri-sitaram-108-jaap", "deity": "hanuman", "dur": "2:59", "hi": "श्री सीताराम — १०८ नाम जाप", "en": "Shri Sitaram — 108 Naam Jaap", "lineHi": "हर जाप के साथ एक मोती!", "lineEn": "One bead for every chant!", "descHi": "आँखें बंद करें और हनुमान जी के साथ १०८ बार \"सीताराम\" जपें। हर जाप पर माला का एक मोती जगमगाता है, और १०८ पूरे होते ही पूरी माला सोने-सी चमक उठती है। जय श्री राम!", "descEn": "Close your eyes and chant \"Sitaram\" 108 times with Hanuman ji. Every chant lights one bead of the mala, and at 108 the whole mala glows gold. Jai Shri Ram!"},
@@ -1128,7 +1154,8 @@ const DEITIES = {
   all:{hi:"सभी",en:"All"}, vishnu:{hi:"विष्णु",en:"Vishnu"}, shiva:{hi:"शिव",en:"Shiva"},
   hanuman:{hi:"हनुमान",en:"Hanuman"}, ganesha:{hi:"गणेश",en:"Ganesha"},
   festival:{hi:"त्योहार",en:"Festivals"},
-  mahabharat:{hi:"महाभारत",en:"Mahabharata"}
+  mahabharat:{hi:"महाभारत",en:"Mahabharata"},
+  kids:{hi:"बच्चों के लिए",en:"For Kids"}
 };
 
 /* ====================================================== */
@@ -1161,17 +1188,18 @@ const m=words.map(w=>`<span>${w}</span><span class="d">✦</span>`).join("");
 $("#marq").innerHTML=m+m;
 
 /* filters */
-const used=["all",...new Set(REELS.map(r=>r.deity))];
+const isKid=r=>r.deity==="kids";
+const used=["all",...new Set(REELS.filter(r=>!isKid(r)).map(r=>r.deity))];
 $("#filters").innerHTML=used.map((d,i)=>`<button class="chip" data-f="${d}" aria-pressed="${i===0}">${bi(DEITIES[d]?.hi||d,DEITIES[d]?.en||d)}</button>`).join("");
 $("#filters").addEventListener("click",e=>{
   const b=e.target.closest(".chip"); if(!b) return;
   document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));
-  document.querySelectorAll(".card").forEach(c=>c.classList.toggle("hide",b.dataset.f!=="all"&&c.dataset.deity!==b.dataset.f));
+  document.querySelectorAll("#grid .card").forEach(c=>c.classList.toggle("hide",b.dataset.f!=="all"&&c.dataset.deity!==b.dataset.f));
 });
 
 /* grid */
 const playSvg=`<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>`;
-$("#grid").innerHTML=REELS.map((r,i)=>`
+const cardHtml=(r,i)=>`
   <article class="card reveal" tabindex="0" data-i="${i}" data-deity="${r.deity}" aria-label="${r.en}">
     <img src="${pos(r.id)}" alt="${r.en}" loading="lazy">
     <video muted playsinline loop preload="none" data-src="${vid(r.id)}"></video>
@@ -1180,7 +1208,9 @@ $("#grid").innerHTML=REELS.map((r,i)=>`
     <span class="dur">▶ ${r.dur}</span>
     <span class="playbtn">${playSvg}</span>
     <div class="meta"><h3>${bi(r.hi,r.en)}</h3></div>
-  </article>`).join("");
+  </article>`;
+$("#grid").innerHTML=REELS.map((r,i)=>isKid(r)?"":cardHtml(r,i)).join("");
+$("#kidsGrid").innerHTML=REELS.map((r,i)=>isKid(r)?cardHtml(r,i):"").join("");
 
 const canHover = matchMedia("(hover:hover)").matches;
 document.querySelectorAll(".card").forEach(card=>{
@@ -1200,34 +1230,35 @@ document.querySelectorAll(".card").forEach(card=>{
 });
 
 /* stories */
-$("#storyList").innerHTML=REELS.map((r,i)=>`
+let sn=0;
+$("#storyList").innerHTML=REELS.map((r,i)=>isKid(r)?"":(sn++,`
   <div class="story reveal">
     <div class="s-media" data-i="${i}" role="button" tabindex="0" aria-label="Play ${r.en}">
       <img src="${pos(r.id)}" alt="${r.en}" loading="lazy"><span class="playbtn">${playSvg}</span>
     </div>
     <div class="s-text">
-      <div class="s-num">${bi("कथा "+toDeva(i+1),"Story "+(i+1))}</div>
+      <div class="s-num">${bi("कथा "+toDeva(sn),"Story "+sn)}</div>
       <h3>${bi(r.hi,r.en)}</h3>
       <div class="quote">${bi("“"+r.lineHi+"”","“"+r.lineEn+"”")}</div>
       <p class="hi">${r.descHi}</p>
       <p class="en">${r.descEn}</p>
       <button class="btn btn-gold" data-i="${i}">${playSvg}${bi("रील देखें","Watch the reel")} · ${r.dur}</button>
     </div>
-  </div>`).join("");
+  </div>`)).join("");
 document.querySelectorAll("#storyList [data-i]").forEach(el=>{
   el.addEventListener("click",()=>openPlayer(+el.dataset.i));
   el.addEventListener("keydown",e=>{if(e.key==="Enter")openPlayer(+el.dataset.i)});
 });
 
 /* mosaic */
-$("#mosaic").innerHTML=REELS.slice(0,3).map(r=>`<img src="${pos(r.id)}" alt="" loading="lazy">`).join("");
+$("#mosaic").innerHTML=REELS.filter(r=>!isKid(r)).slice(0,3).map(r=>`<img src="${pos(r.id)}" alt="" loading="lazy">`).join("");
 
 /* hero phone: cycle muted previews */
-const hv=$("#heroVideo"); let hi=0;
+const hv=$("#heroVideo"); const heroIdx=REELS.map((r,i)=>i).filter(i=>!isKid(REELS[i])); let hn=0, hi=heroIdx[0];
 function heroLoad(i){ const r=REELS[i]; hv.poster=pos(r.id); hv.src=vid(r.id); $("#heroTitle").textContent=r.hi; hv.play().catch(()=>{}); }
 hv.addEventListener("loadedmetadata",()=>{ if(hv.duration>20) hv.currentTime=6 },{});
-hv.addEventListener("timeupdate",()=>{ if(hv.currentTime>18){ hi=(hi+1)%REELS.length; heroLoad(hi) }});
-if(!matchMedia("(prefers-reduced-motion:reduce)").matches) heroLoad(0);
+hv.addEventListener("timeupdate",()=>{ if(hv.currentTime>18){ hn=(hn+1)%heroIdx.length; hi=heroIdx[hn]; heroLoad(hi) }});
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches) heroLoad(hi);
 $("#heroPhone").onclick=()=>openPlayer(hi);
 $("#heroPhone").onkeydown=e=>{if(e.key==="Enter")openPlayer(hi)};
 
