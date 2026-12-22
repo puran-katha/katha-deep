@@ -646,6 +646,9 @@ body{background:radial-gradient(1200px 700px at 80% -5%,#12636a 0,transparent 60
 .bead{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:1.02rem;color:#8fb3ae;background:rgba(255,255,255,.05);border:1.5px dashed rgba(245,185,60,.32)}
 .bead.lit{color:#6d1508;font-weight:600;border:2px solid #fff0c4;background:radial-gradient(circle at 35% 28%,#fff0b0,#ffbe3d 55%,#f0702a);box-shadow:0 0 22px rgba(255,170,60,.65);transition:transform .2s}
 .bead.lit:hover,.bead.lit:focus-visible{transform:scale(1.18)}
+.bead{align-content:center;line-height:1.05}
+.bead .en{font-style:normal;font-size:.72em;color:inherit}
+html[data-lang="en"] .bead .en{font-size:1em;color:inherit}
 .phone{background:linear-gradient(160deg,#f5b93c,#8a3a14 45%,#d98a2a)}
 /* cream paper reels */
 .paper{background:var(--paper);color:#2b1a12;position:relative;
@@ -692,7 +695,7 @@ body{background:radial-gradient(1200px 700px at 80% -5%,#12636a 0,transparent 60
   .cta .btn{padding:12px 18px}
   .hero .kicker::before{display:none}
   .stats{margin-top:30px;justify-content:space-between}.stats b{font-size:1.65rem}.stats>div{flex:1}
-  .beads{gap:7px}.bead{font-size:.9rem}
+  .beads{gap:7px;grid-template-columns:repeat(8,1fr)}.bead{font-size:.9rem}
   .card h3{font-size:1.06rem}.card h3 .en{font-size:.82rem}
   .m-tag{font-size:.82rem;padding:9px 15px}
   .h-edge{height:20px}
@@ -767,7 +770,7 @@ body{background:radial-gradient(1200px 700px at 80% -5%,#12636a 0,transparent 60
       <div class="stats">
         <div><b class="js-count">51</b><span class="hi">रील्स</span> <span class="en">reels</span></div>
         <div><b>4,000+</b><span class="hi">भक्त परिवार</span> <span class="en">followers</span></div>
-        <div><b>४०</b><span class="hi">दिन की चालीसा यात्रा</span> <span class="en">day Chalisa series</span></div>
+        <div><b><span class="hi">४०</span><span class="en" style="font:inherit;color:inherit">40</span></b><span class="hi">दिन की चालीसा यात्रा</span> <span class="en">day Chalisa series</span></div>
       </div>
     </div>
     <a class="medal js-ig" href="#" target="_blank" rel="noopener" aria-label="Instagram">
@@ -1160,6 +1163,7 @@ const REELS = [
   {"id": "panchmukhi-ahiravan-vadh", "deity": "hanuman", "dur": "0:49", "hi": "पंचमुखी हनुमान: अहिरावण वध", "en": "Panchmukhi Hanuman: The Fall of Ahiravan", "lineHi": "पाँच दीये एक साथ कैसे बुझे?", "lineEn": "How were five lamps put out at once?", "descHi": "पाताल में अहिरावण ने राम-लक्ष्मण को बंदी बनाया, और उसकी जान पाँच दीयों में थी। हनुमान जी ने पंचमुखी रूप धरा और पाँचों दीये एक साँस में बुझा दिए। रात के पुतला-कथा अंदाज़ में।", "descEn": "In the underworld Ahiravan held Rama and Lakshmana captive, his life hidden in five lamps. Hanuman took his five-faced form and blew them all out in one breath. Told as a night puppet katha."},
   {"id": "hanuman-chalisa-din-6", "deity": "hanuman", "dur": "0:36", "hi": "हनुमान चालीसा का अर्थ · दिन 6", "en": "Hanuman Chalisa Explained · Day 6", "lineHi": "कंचन बरन का क्या अर्थ है?", "lineEn": "What does 'kanchan baran' mean?", "descHi": "\"कंचन बरन बिराज सुबेसा, कानन कुंडल कुंचित केसा\": हनुमान जी का रंग सोने जैसा है, वे सुंदर वेश में शोभित हैं, कानों में कुंडल और बाल घुँघराले हैं।", "descEn": "Hanuman's complexion shines like gold, he is beautifully dressed, with earrings and curly hair. Day 6 of 40."},
   {"id": "hanuman-chalisa-din-5", "deity": "hanuman", "dur": "0:38", "hi": "हनुमान चालीसा का अर्थ · दिन 5", "en": "Hanuman Chalisa Explained · Day 5", "lineHi": "महावीर को बजरंगी क्यों कहते हैं?", "lineEn": "Why is Mahavir called Bajrangi?", "descHi": "\"महाबीर बिक्रम बजरंगी, कुमति निवार सुमति के संगी\": महावीर, पराक्रमी, वज्र जैसे अंगों वाले हनुमान जी बुरी बुद्धि दूर करते हैं और अच्छी बुद्धि वालों के साथी हैं।", "descEn": "The mighty, valiant Bajrangi drives away bad thinking and stays beside those with good sense. Day 5 of 40."},
+  {"id": "hanuman-chalisa-din-4", "deity": "hanuman", "dur": "0:33", "hi": "हनुमान चालीसा का अर्थ · दिन 4", "en": "Hanuman Chalisa Explained · Day 4", "lineHi": "हनुमान जी के दो नाम क्यों हैं?", "lineEn": "Why does Hanuman have two names?", "descHi": "\"राम दूत अतुलित बल धामा, अंजनि-पुत्र पवनसुत नामा\": हनुमान जी श्री राम के दूत और अपार बल के धनी हैं। माता अंजनी के पुत्र होने से अंजनि-पुत्र, और पवन देव से दिव्य संबंध के कारण पवनसुत कहलाते हैं।", "descEn": "Hanuman is Shri Ram's messenger and a home of matchless strength. He is called Anjani-putra as the son of Mother Anjani, and Pavansut for his divine bond with Pavan, the Wind God. Day 4 of 40."},
   {"id": "hanuman-chalisa-din-3", "deity": "hanuman", "dur": "0:45", "hi": "हनुमान चालीसा का अर्थ · दिन 3", "en": "Hanuman Chalisa Explained · Day 3", "lineHi": "ज्ञान और गुणों के सागर!", "lineEn": "An ocean of wisdom and virtue!", "descHi": "\"जय हनुमान ज्ञान गुन सागर, जय कपीस तिहुँ लोक उजागर\": ज्ञान और गुणों के सागर हनुमान जी की जय, जिनका यश तीनों लोकों में फैला है।", "descEn": "Victory to Hanuman, ocean of wisdom and virtue, whose glory lights up all three worlds. Day 3 of 40."},
   {"id": "hanuman-chalisa-din-2", "deity": "hanuman", "dur": "0:44", "hi": "हनुमान चालीसा का अर्थ · दिन 2", "en": "Hanuman Chalisa Explained · Day 2", "lineHi": "बल, बुद्धि, विद्या दो!", "lineEn": "Grant me strength, wisdom and knowledge!", "descHi": "\"बुद्धिहीन तनु जानिके, सुमिरौं पवन कुमार\": खुद को बुद्धिहीन मानकर तुलसीदास जी पवनपुत्र को याद करते हैं, और माँगते हैं बल, बुद्धि, विद्या, और क्लेश-विकार से मुक्ति।", "descEn": "Knowing himself to be without wisdom, Tulsidas remembers the son of the Wind and asks for strength, wisdom and knowledge, and freedom from troubles. Day 2 of 40."},
   {"id": "makardhwaj", "deity": "hanuman", "dur": "0:41", "hi": "मकरध्वज: हनुमान जी का पुत्र", "en": "Makardhwaj: Hanuman's Son", "lineHi": "हनुमान जी का बेटा भी था!?", "lineEn": "Hanuman had a son!?", "descHi": "लंका जलाकर हनुमान जी ने समुद्र में पूँछ की आग बुझाई, और उनके पसीने की बूँद एक मकर ने निगल ली। उससे जन्मा मकरध्वज, जो आगे पाताल में अपने ही पिता से युद्ध करता है।", "descEn": "After burning Lanka, Hanuman cooled his tail in the sea, and a drop of his sweat was swallowed by a great fish. From it was born Makardhwaj, who later faced his own father in the underworld."},
@@ -1349,7 +1353,7 @@ $("#kidsGrid").innerHTML=REELS.map((r,i)=>isKid(r)?cardHtml(r,i):"").join("");
 layGrid();
 /* chalisa path: lit lamps are days that have a reel */
 $("#beads").innerHTML=Array.from({length:40},(_,k)=>{const i=REELS.findIndex(r=>r.id==="hanuman-chalisa-din-"+(k+1));
-  const t=toDeva(k+1); return i>-1?`<button class="bead lit" data-i="${i}" aria-label="Day ${k+1}">${t}</button>`:`<span class="bead">${t}</span>`}).join("");
+  const t=bi(toDeva(k+1),k+1), r=REELS[i]; return i>-1?`<button class="bead lit" data-i="${i}" title="${r.lineHi} · ${r.lineEn}" aria-label="Day ${k+1}: ${r.lineEn}">${t}</button>`:`<span class="bead">${t}</span>`}).join("");
 $("#beads").addEventListener("click",e=>{const b=e.target.closest(".lit"); if(b)openPlayer(+b.dataset.i)});
 /* folk-art rings around the portrait */
 (()=>{const S=(n,f)=>Array.from({length:n},(_,i)=>`<g transform="rotate(${i*360/n})">${f(i)}</g>`).join("");
