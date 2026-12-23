@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Website visitors</title><link rel="icon" href="assets/hanuman-portrait.webp">
+<link href="https://fonts.googleapis.com/css2?family=Laila:wght@600;700&family=Mukta:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{background:#064650}body{margin:0;background:linear-gradient(180deg,#0a5f69,#064650 900px);color:#fff6e2;font:500 1.05rem/1.55 Mukta,system-ui,sans-serif;padding:32px 18px 60px}
+main{max-width:920px;margin:auto}h1{font:700 2.1rem/1.2 Laila,serif;color:#ffd257;margin:0 0 4px}h2{font:600 1.25rem/1.3 Laila,serif;color:#a3230f;margin:0 0 14px}
+.top{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 14px}.top div{background:#4d1040;border:1px solid rgba(255,205,96,.5);border-radius:20px 6px 20px 6px;padding:16px 20px}
+.top b{display:block;font:700 2.5rem/1.1 Laila,serif;color:#ffd257}.card{background:#fffaf0;color:#3a1c14;border-radius:22px 6px 22px 6px;padding:22px 24px;margin-top:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.two .card{margin:0}.two{margin-top:14px}
+.days{display:flex;align-items:flex-end;gap:6px;height:190px}.days div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:.86rem;min-width:0}
+.days i{width:100%;max-width:38px;background:#0d6f79;border-radius:6px 6px 0 0;min-height:2px}.days .t i{background:#e8402a}.days span{white-space:nowrap;color:#6b4032}
+.row{display:grid;grid-template-columns:9.2em 1fr 3em;gap:10px;align-items:center;margin:7px 0}.row u{display:block;height:14px;background:#f3e2bd;border-radius:7px;overflow:hidden;text-decoration:none}.row u i{display:block;height:100%;background:#0d6f79;border-radius:7px}.row b{text-align:right}
+label{display:flex;gap:10px;align-items:flex-start;margin-top:22px;cursor:pointer}input{width:20px;height:20px;margin-top:3px;accent-color:#ffc23d}p{margin:6px 0}a{color:#ffd98a}#msg{min-height:1.6em;color:#ffdc93}
+:focus-visible{outline:3px solid #ffe08a;outline-offset:3px}
+@media(max-width:640px){.two{grid-template-columns:1fr}.top{gap:8px}.top div{padding:12px}.top b{font-size:1.8rem}.days{gap:3px}.days span{font-size:.72rem}.card{padding:18px 16px}}
+</style></head><body><main>
+<h1>Website visitors</h1><p>Counting started on 23 December 2026. <a href="./">Open the website</a></p>
+<div class="top"><div><b id="people">…</b>people in total</div><div><b id="today">…</b>people today</div><div><b id="visits">…</b>visits in total</div></div>
+<p id="msg" role="status">Loading numbers…</p>
+<div class="card"><h2>People each day</h2><div class="days" id="days"></div></div>
+<div class="two"><div class="card"><h2>Where they came from</h2><div id="src"></div></div><div class="card"><h2>What they did</h2><div id="act"></div></div>
+<div class="card"><h2>Phone or computer</h2><div id="dev"></div></div><div class="card"><h2>Country</h2><div id="geo"></div></div></div>
+<label><input type="checkbox" id="me"><span>Don’t count my own visits from this browser</span></label>
+<p>“Direct” means the link was typed, saved or opened from an app that hides its name, such as WhatsApp. One person using two phones counts as two.</p>
+</main><script>
+const NS=localStorage.kd_ns||"puran-katha-deep",B="https://abacus.jasoncameron.dev/get/"+NS+"/",$=i=>document.getElementById(i),V={};let failed=0;
+const wait=t=>new Promise(r=>setTimeout(r,t));
+async function get(k){for(let n=0;n<3;n++){try{const r=await fetch(B+k,{cache:"no-store"});if(r.status===404)return V[k]=0;if(r.status===429){await wait(10500);continue}if(r.ok)return V[k]=(await r.json()).value}catch(e){}await wait(800)}failed++;V[k]=null}
+const fmt=d=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata"}).format(d).replace(/-/g,""),N=v=>v==null?"–":Number(v).toLocaleString("en-IN");
+const START="20261223",days=[...Array(10)].map((_,i)=>new Date(Date.now()-(9-i)*864e5)).filter(d=>fmt(d)>=START),today=fmt(new Date());
+const G={src:{instagram:"Instagram",youtube:"YouTube",whatsapp:"WhatsApp",facebook:"Facebook",search:"Google / search",other:"Other websites",direct:"Direct"},dev:{phone:"Phone",computer:"Computer"},geo:{india:"India",abroad:"Outside India"},act:{play:"Reels played",chalisa:"Used the Chalisa",games:"Played games",instagram:"Opened Instagram",youtube:"Opened YouTube",share:"Shared on WhatsApp"}};
+function draw(){$("people").textContent=N(V.people);$("visits").textContent=N(V.visits);$("today").textContent=N(V["day_"+today]);
+const m=Math.max(1,...days.map(d=>V["day_"+fmt(d)]||0));$("days").innerHTML=days.map(d=>{const k=fmt(d),v=V["day_"+k];return`<div class="${k===today?"t":""}"><b>${v===undefined?"":N(v)}</b><i style="height:${(v||0)/m*130}px"></i><span>${k===today?"Today":new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",timeZone:"Asia/Kolkata"}).format(d)}</span></div>`}).join("");
+for(const g in G){const e=Object.entries(G[g]).map(([k,n])=>[n,V[g+"_"+k]]),x=Math.max(1,...e.map(a=>a[1]||0));$(g).innerHTML=e.map(([n,v])=>`<div class="row"><span>${n}</span><u><i style="width:${(v||0)/x*100}%"></i></u><b>${v===undefined?"…":N(v)}</b></div>`).join("")}}
+$("me").checked=localStorage.kd_me==="1";$("me").onchange=e=>{e.target.checked?localStorage.kd_me="1":localStorage.removeItem("kd_me")};
+(async()=>{const keys=["people","day_"+today,"visits",...Object.entries(G).flatMap(([g,o])=>Object.keys(o).map(k=>g+"_"+k)),...days.map(d=>"day_"+fmt(d)).filter(k=>k!=="day_"+today)];draw();
+for(let i=0;i<keys.length;i+=27){if(i){$("msg").textContent="Loading earlier days…";await wait(10500)}await Promise.all(keys.slice(i,i+27).map(k=>get(k)));draw()}
+$("msg").textContent=failed?"Some numbers didn’t load. Refresh the page in a minute.":"Up to date as of "+new Date().toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"})})();
+</script></body></html>

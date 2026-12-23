@@ -2328,5 +2328,27 @@ document.addEventListener("dragstart",e=>{ if(e.target.closest("video,img")) e.p
   })();
 })();
 </script>
+<script>
+/* Visitor counts only: no names, no IP saved by us, no cookies. Numbers show on stats.html */
+(()=>{ try{
+  const L=localStorage, S=sessionStorage; if(L.kd_me==="1"||navigator.webdriver&&!L.kd_ns) return;
+  const NS=L.kd_ns||"puran-katha-deep", hit=k=>fetch("https://abacus.jasoncameron.dev/hit/"+NS+"/"+k,{mode:"no-cors",keepalive:true,referrerPolicy:"no-referrer"}).catch(()=>{});
+  const day=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata"}).format(new Date()).replace(/-/g,"");
+  const visit=()=>{ if(S.kd_v) return; S.kd_v=1;
+    const r=(document.referrer||"").toLowerCase(), u=navigator.userAgent, q=(new URLSearchParams(location.search).get("utm_source")||"").toLowerCase(), t=q+" "+r;
+    const src=/instagram/.test(t)||/Instagram/.test(u)?"instagram":/youtu/.test(t)?"youtube":/whatsapp|wa\.me/.test(t)||/WhatsApp/.test(u)?"whatsapp":/facebook|fb\./.test(t)||/FBAN|FBAV/.test(u)?"facebook":/google|bing|duckduck|yahoo/.test(t)?"search":r&&!r.includes(location.host)?"other":"direct";
+    hit("visits"); hit("src_"+src); hit("dev_"+(/Mobi|Android|iPhone|iPad/.test(u)?"phone":"computer"));
+    const z=Intl.DateTimeFormat().resolvedOptions().timeZone||""; hit("geo_"+(/Calcutta|Kolkata/.test(z)?"india":"abroad"));
+    if(!L.kd_first){ L.kd_first=day; hit("people"); }
+    if(L.kd_day!==day){ L.kd_day=day; hit("day_"+day); } };
+  /* count only when someone is really looking at the page */
+  const go=()=>{ if(document.visibilityState==="visible") setTimeout(visit,1500); }; go(); document.addEventListener("visibilitychange",go);
+  const once={}, ev=(k,every)=>{ if(!every&&once[k]) return; once[k]=1; hit("act_"+k); };
+  addEventListener("click",e=>{ const c=q=>e.target.closest(q), a=c("a[href]"), h=a?a.href:"";
+    if(/instagram\.com/.test(h)) ev("instagram"); else if(/youtube\.com/.test(h)) ev("youtube"); else if(/wa\.me/.test(h)) ev("share");
+    if(c("#reader,#full,#votdRead")||/#(chalisa|bajrang)$/.test(h)) ev("chalisa"); if(c("#games")) ev("games"); },true);
+  const P=document.querySelector("#player"); if(P) new MutationObserver(()=>{ const o=P.classList.contains("open"); if(o&&!P._o) ev("play",1); P._o=o; }).observe(P,{attributes:true,attributeFilter:["class"]});
+}catch(e){} })();
+</script>
 </body>
 </html>
