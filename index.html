@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://puran-katha.github.io/katha-deep/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#052a2f">
+<meta name="theme-color" content="#0a5f69">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" as="image" href="assets/hanuman-portrait.webp">
@@ -700,6 +700,167 @@ html[data-lang="en"] .bead .en{font-size:1em;color:inherit}
   .m-tag{font-size:.82rem;padding:9px 15px}
   .h-edge{height:20px}
 }
+
+/* ===== Dec 2026: painted scenes. Colours: peacock, marigold, sindoor, lotus, plum, cream ===== */
+:root{--night:#064650;--night-2:#0a5f69;--wood:#0d6f79;--wood-2:#12818a;--gold:#ffc23d;--gold-soft:#ffdc93;--flame:#ff8a2b;--vermilion:#e8402a;--teal:#9ff0df;--muted:#c3e0da;--line:rgba(255,205,96,.32);--plum:#4d1040;--lotus:#ff6f9c}
+body{background:linear-gradient(180deg,#0a5f69,#064650 30%,#0b5563 70%,#4d1040)}
+header{background:rgba(5,58,68,.86)}
+:focus-visible{outline:3px solid #ffe08a;outline-offset:3px}
+.kicker,.lbl,.r-badge,.shloka cite{letter-spacing:.02em;text-transform:none;font-size:.95rem}
+/* scene: painting + figure on its own layer, both follow the pointer a little */
+.bgpic{position:absolute;inset:0;overflow:hidden;z-index:0}
+.bgpic img{width:100%;height:100%;object-fit:cover}
+.has-pic{position:relative;isolation:isolate}
+.has-pic>.wrap{position:relative;z-index:2}
+.scn{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity 1.1s ease}
+.scn.on{opacity:1}
+.scn .s-bg{position:absolute;inset:-3%;width:106%;height:106%;max-width:none;object-fit:cover;object-position:50% 45%;translate:calc(var(--px,0)*-14px) calc(var(--py,0)*-8px);transition:translate .5s ease-out}
+.scn .s-fig{position:absolute;bottom:-2%;right:6%;height:94%;width:auto;max-width:none;max-height:none;filter:drop-shadow(0 18px 22px rgba(40,5,20,.45));translate:calc(var(--px,0)*20px) calc(var(--py,0)*8px);transition:translate .5s ease-out;transform-origin:50% 100%;animation:sway 7s ease-in-out infinite alternate}
+@keyframes sway{from{transform:none}to{transform:scale(1.018) rotate(.5deg)}}
+.scn .s-fig[data-f="bal"]{height:70%;bottom:14%;right:7%;animation:fly 6s ease-in-out infinite alternate}
+@keyframes fly{from{transform:translate(-10px,12px) rotate(-2deg)}to{transform:translate(12px,-14px) rotate(3deg)}}
+.scn .s-fig[data-f="write"]{height:62%;right:4%}
+.scn .s-fig[data-f="leap"]{height:78%;right:3%;bottom:2%}
+.scn .s-fig[data-f="ram"]{right:9%}
+.scn .s-fig[data-f="pancha"]{right:2%}
+/* hero */
+.hero-bg{background:#e8652a;isolation:isolate;overflow:hidden}
+.hero-bg .bgpic img{object-position:100% 45%;translate:calc(var(--px,0)*-12px) calc(var(--py,0)*-8px);scale:1.05;transition:translate .6s ease-out}
+.hero-bg .bgpic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(77,12,58,.88),rgba(122,20,52,.68) 34%,rgba(160,40,40,.16) 56%,transparent 68%)}
+.hero-bg>.hero{position:relative;z-index:2}
+.hero-bg .h-edge{z-index:3}
+.hero h1{text-shadow:0 3px 18px rgba(60,5,30,.55)}
+.hero h1 em{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#ffd257;text-shadow:0 3px 18px rgba(60,5,30,.55)}
+.hero .en,.hero .kicker,.hero .stats span{color:#ffeed2}.hero .kicker::before{background:#ffd257}
+.hero .stats b,.hero .stats b span{font:inherit;font-family:var(--display);font-size:2rem;color:#ffd257;line-height:1}
+.hero .stats b .hi+.en{margin-left:.3em}
+.hero .btn-ghost{border-color:#ffe3a6;background:rgba(77,12,58,.45)}
+.h-bal{z-index:4;align-self:end;justify-self:start;margin:0 0 -5% -5%;pointer-events:none;filter:drop-shadow(0 16px 18px rgba(70,10,20,.5))}
+.medal .h-bal{width:36%;border-radius:0;box-shadow:none;animation:fly 5.5s ease-in-out infinite alternate;translate:calc(var(--px,0)*22px) calc(var(--py,0)*16px);transition:translate .5s ease-out}
+.m-tag{justify-self:end;margin-right:8%}
+/* 40-day lamps over the lotus river */
+#yatra .bgpic img{object-position:50% 40%}
+.y-panel{background:linear-gradient(165deg,rgba(94,18,74,.9),rgba(60,12,58,.93));border:1px solid rgba(255,205,96,.5);border-radius:32px 32px 32px 8px;padding:40px 42px;box-shadow:0 30px 60px -24px rgba(50,5,40,.8)}
+.y-panel p .en,.y-panel h2 .en{color:#ffe7cf}
+.bead{color:#eccbe0;background:rgba(255,255,255,.09);border-color:rgba(255,190,220,.4)}
+.bead.lit{position:relative;box-shadow:0 0 20px rgba(255,180,60,.75);animation:lampOn .7s calc(var(--k)*.16s) both paused}
+.beads.go .lit{animation-play-state:running}
+.bead.lit::before{content:"";position:absolute;left:50%;top:-24%;width:26%;height:44%;margin-left:-13%;border-radius:50% 50% 50% 50%/70% 70% 34% 34%;background:radial-gradient(circle at 50% 78%,#fffbe0 22%,#ffc93d 52%,#ff6a1f);transform-origin:50% 100%;animation:flick .5s ease-in-out infinite alternate;box-shadow:0 0 12px #ffb03a}
+@keyframes lampOn{from{filter:grayscale(1) brightness(.5);scale:.82}60%{scale:1.14}to{filter:none;scale:1}}
+.beads{row-gap:16px}
+/* stories: cream pages in the forest */
+#stories .bgpic img{object-position:50% 0}
+#stories .bgpic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,70,60,.78),rgba(6,70,60,.12) 420px,rgba(6,70,60,.12) 70%,rgba(6,70,80,.85))}
+#stories .sec-head h2,#stories .sec-head .en{color:#fff3cf;text-shadow:0 2px 14px rgba(0,40,30,.8)}
+.story,.story:nth-child(even){background:linear-gradient(180deg,#fffaf0,#fff0d2);color:#3a1c14;border:0;border-radius:30px 8px 30px 8px;padding:34px 40px;margin-bottom:30px;box-shadow:0 26px 50px -22px rgba(0,40,20,.75);gap:46px}
+.story:nth-child(even){border-radius:8px 30px 8px 30px}
+.story .s-num{color:#c4361f;opacity:1}.story h3{color:#a3230f}.story .en{color:#6b4032}.story .btn .en{color:inherit}
+.story .quote{background:#ffe3a3;border-left:4px solid #e8402a}
+.s-media{border:3px solid #f5b93c;box-shadow:0 18px 34px -16px rgba(100,40,10,.7)}
+#stories .btn-ghost{background:#4d1040;border-color:#ffc23d}
+/* devotion corner */
+#bhakti{background:radial-gradient(900px 520px at 50% 0,rgba(255,170,70,.34),transparent 70%),linear-gradient(180deg,#0b6673,#0a5160)}
+.votd{min-height:460px;border:2px solid #ffc23d;border-radius:34px 10px 34px 10px;grid-template-columns:1fr;background:#7a1a3a;isolation:isolate}
+.votd .art,.votd .art::after{position:absolute;inset:0;height:auto;min-height:0}
+.votd .art::after{z-index:2;background:linear-gradient(90deg,transparent 40%,rgba(84,14,58,.66) 58%,rgba(84,14,58,.9))}
+.votd .art img{animation:none;inset:auto}
+.votd .art .s-bg{inset:-3%;width:106%;height:106%;object-fit:cover}
+.votd .art .s-fig{animation:sway 7s ease-in-out infinite alternate;object-fit:contain;right:auto;left:8%;width:auto;height:94%;bottom:-2%}
+.votd .art .s-fig[data-f="bal"]{animation:fly 6s ease-in-out infinite alternate;height:72%;bottom:12%}
+.votd .art .s-fig[data-f="pancha"]{left:3%}
+.votd .txt{z-index:3;margin-left:46%;padding:44px 48px 44px 30px}
+.votd .v{color:#fff1cd;text-shadow:0 2px 14px rgba(60,5,30,.8)}.votd .en,.votd .lbl{color:#ffe6cc}.votd .wa{color:#04311a}
+.dayflag{background:#e8402a;border-color:#ffd257;color:#fff}.dayflag .en{color:#fff}
+.reader{min-height:660px;border:2px solid #ffc23d;border-radius:34px;background:#7a1a3a;isolation:isolate}
+.reader::before{z-index:2;background:linear-gradient(90deg,rgba(77,12,58,.9),rgba(96,16,58,.72) 40%,rgba(110,20,50,.1) 64%,transparent)}
+.reader .r-top,.reader .r-body{z-index:3}
+.reader .r-body{width:61%;margin:auto 0;text-align:left;padding:90px 20px 34px clamp(24px,5vw,60px)}
+.reader .r-verse{color:#fff1cd;text-shadow:0 2px 14px rgba(60,5,30,.85);font-size:calc(var(--fs,1)*clamp(1.45rem,2.45vw,2.15rem))}
+.reader .r-num,.reader .r-num .en{color:#ffd257}.reader .r-mean{color:#ffeed8!important;margin:0}
+.r-ctrls{justify-content:flex-start}
+.cbtn,.r-badge{background:rgba(77,12,58,.72);border-color:rgba(255,210,87,.6)}
+.r-prog i{background:rgba(255,255,255,.34)}
+.thali-wrap .bgimg img{filter:none}
+.mbanner{height:300px;border:2px solid #ffc23d}
+.mbanner::before{background:radial-gradient(circle,rgba(77,12,58,.62),rgba(77,12,58,.12) 75%)}
+/* tall sections: the painting stays still at screen size (sharp) while the content scrolls over it */
+.bgpic{overflow:clip}
+#yatra .bgpic picture,#stories .bgpic picture{position:sticky;top:0;display:block;height:min(100%,100svh)}
+.reader .bgs .scn img{opacity:1;animation-name:none}
+.reader .bgs .scn img.s-bg{position:absolute;inset:-3%;width:106%;height:106%;object-position:50% 45%;transition:translate .5s ease-out}
+.reader .bgs .scn img.s-fig{inset:auto;top:auto;bottom:-2%;right:5%;width:auto;height:94%;object-fit:contain;transition:translate .5s ease-out;animation:sway 7s ease-in-out infinite alternate}
+.reader .bgs .scn img.s-fig[data-f="bal"]{height:66%;bottom:16%;animation-name:fly}
+.reader .bgs .scn img.s-fig[data-f="write"]{height:58%;right:3%}
+.reader .bgs .scn img.s-fig[data-f="leap"]{height:74%;right:2%;bottom:2%}
+.reader .bgs .scn img.s-fig[data-f="pancha"]{right:0}
+.reader .r-mean{text-align:left}
+.d-add .en{font-family:var(--ui);font-size:inherit}.d-add{white-space:nowrap}
+@media (min-width:901px){.reader .r-body{width:56%}.aarti>div:first-child{position:sticky;top:110px;align-self:start;margin-top:40px}}
+.shloka cite{color:#fff1cd;text-shadow:0 1px 8px #6d1546,0 0 16px #6d1546}
+.mbanner>div{background:rgba(77,12,58,.74);padding:20px 30px 22px;border-radius:26px 8px 26px 8px;max-width:86%}
+.mbanner::before{background:none}
+/* games, share */
+#games{background:radial-gradient(700px 420px at 12% 20%,rgba(255,111,156,.28),transparent 70%),radial-gradient(700px 420px at 90% 60%,rgba(255,160,50,.22),transparent 70%),linear-gradient(180deg,#0a5160,#3b1a63 45%,#4d1040)}
+#suggest{background:linear-gradient(180deg,#4d1040,#6d1546)}
+.sbox{background:linear-gradient(160deg,#fffaf0,#ffe9bd)!important;color:#3a1c14;border:0!important}
+.sbox h3{color:#a3230f!important}.sbox .en{color:#6b4032}.sbox .btn .en{color:inherit}
+.sbox .chips .chip,.sbox .chip{color:#6b2a18;border-color:#e0a850;background:#fff}.sbox .chip[aria-pressed="true"]{background:#0d6f79;color:#fff;border-color:#0d6f79}
+.sbox .btn-ghost{color:#7a1a3a;border-color:#c98a3a}
+/* shloka: tap the water to float a diya */
+.shloka{padding:84px 0 0;min-height:760px;background:#d9542a;overflow:hidden}
+.shloka .bgpic img{object-position:50% 50%}
+.shloka .bgpic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#6d1546,rgba(109,21,70,.72) 34%,rgba(109,21,70,.08) 56%,transparent 80%,rgba(6,60,80,.55))}
+.shloka blockquote{color:#fff1cd;text-shadow:0 2px 16px rgba(70,5,40,.8)}
+.shloka .en{color:#ffeed8}.shloka cite{color:#ffd98a;font-size:1rem}
+.water{position:absolute;left:0;right:0;bottom:0;height:46%;z-index:1;cursor:pointer;touch-action:manipulation}
+.shloka>.wrap{pointer-events:none}
+.d-add{position:absolute;z-index:3;left:50%;bottom:28px;transform:translateX(-50%)}
+.d-add:hover{transform:translateX(-50%) translateY(-2px)}
+.diya{position:absolute;width:calc(74px*var(--s));margin:calc(-40px*var(--s)) 0 0 calc(-37px*var(--s));pointer-events:none;animation:drift var(--t) ease-in-out infinite alternate,dIn .9s ease-out}
+.diya::after{content:"";position:absolute;left:14%;right:14%;top:88%;height:90%;border-radius:50%;background:radial-gradient(ellipse at 50% 0,rgba(255,205,90,.75),transparent 70%);filter:blur(3px)}
+.diya::before{content:"";position:absolute;inset:-60% -30% -10%;border-radius:50%;background:radial-gradient(circle,rgba(255,200,90,.55),transparent 62%)}
+.diya svg{position:relative;display:block;width:100%;overflow:visible}
+@keyframes drift{from{translate:-26px 2px;rotate:-2deg}to{translate:26px -4px;rotate:2deg}}
+@keyframes dIn{from{opacity:0;scale:.3}}
+#about{background:linear-gradient(180deg,#0a5160,#0b6673);padding-top:80px!important}
+.pill{background:linear-gradient(180deg,#14848d,#0b6470)}
+.follow{border-radius:34px 10px 34px 10px;background:radial-gradient(circle at 82% 50%,rgba(255,196,80,.6),transparent 48%),linear-gradient(135deg,#e8402a,#a51d3e 70%,#7a1450)}
+#about+section{background:linear-gradient(180deg,#0b6673,#4d1040)}
+footer{background:#4d1040;color:#f1d3dd}footer .en{color:inherit}
+@media (max-width:900px){
+  .hero-bg .bgpic img{object-position:50% 0}
+  .hero-bg .bgpic::after{background:linear-gradient(180deg,transparent 260px,rgba(110,20,52,.72) 430px,rgba(77,12,58,.92) 640px)}
+  .medal .h-bal{margin-left:-4%}
+  .m-tag{margin-right:2%}
+  .y-panel{padding:30px 18px}
+  .story,.story:nth-child(even){padding:22px 20px 28px;gap:22px}
+  .scn .s-fig{height:auto;max-height:none;width:auto;right:auto;left:50%;bottom:auto;top:4%;height:440px;margin-left:0;transform:translateX(-50%);animation:swayM 7s ease-in-out infinite alternate}
+  .scn .s-fig[data-f]{right:auto;bottom:auto;left:50%}
+  .scn .s-fig[data-f="bal"]{height:300px;top:10%;animation:swayM 6s ease-in-out infinite alternate}
+  .scn .s-fig[data-f="write"]{height:250px;top:22%}
+  .scn .s-fig[data-f="leap"]{height:310px;top:14%}
+  .scn .s-fig[data-f="pancha"]{height:390px}
+  .reader .bgs .scn img.s-fig[data-f]{top:3%;bottom:auto;right:auto;left:50%;height:372px;animation:swayM 7s ease-in-out infinite alternate}
+  .reader .bgs .scn img.s-fig[data-f="bal"]{height:300px;top:11%}
+  .reader .bgs .scn img.s-fig[data-f="write"]{height:240px;top:24%}
+  .reader .bgs .scn img.s-fig[data-f="leap"]{height:300px;top:15%}
+  .reader .bgs .scn img.s-fig[data-f="pancha"]{height:345px}
+  .reader .r-mean{text-align:center}
+  .reader{min-height:745px}
+  .reader::before{background:linear-gradient(180deg,rgba(77,12,58,.1) 34%,rgba(90,14,58,.88) 54%,rgba(77,12,58,.95))}
+  .reader .r-body{width:100%;margin:0;text-align:center;padding:24px 18px 26px}
+  .reader .r-mean{margin:0 auto}.r-ctrls{justify-content:center}
+  .votd{min-height:0}
+  .votd .art::after{background:linear-gradient(180deg,transparent 250px,rgba(94,16,58,.88) 390px,rgba(84,14,58,.95))}
+  .votd .art .s-fig,.votd .art .s-fig[data-f]{height:370px;top:14px;bottom:auto;left:50%;animation:swayM 7s ease-in-out infinite alternate}
+  .votd .art .s-fig[data-f="bal"]{height:290px}
+  .votd .txt{margin-left:0;padding:350px 20px 30px}
+  .shloka{min-height:720px}
+}
+@keyframes swayM{from{transform:translateX(-50%)}to{transform:translateX(-50%) scale(1.02) rotate(.6deg)}}
+@media (max-width:520px){.hero .stats b,.hero .stats b span{font-size:1.65rem}.beads{row-gap:13px}}
+@media (prefers-reduced-motion:reduce){.scn .s-fig[data-f]{translate:none}.scn .s-bg{translate:none}}
+@media (prefers-reduced-motion:reduce) and (max-width:900px){.scn .s-fig[data-f],.votd .art .s-fig[data-f],.reader .bgs .scn img.s-fig[data-f]{transform:translateX(-50%)}}
 </style>
 </head>
 <body>
@@ -753,7 +914,8 @@ html[data-lang="en"] .bead .en{font-size:1em;color:inherit}
 
 
 <main id="top">
-  <div class="hero-bg">
+  <div class="hero-bg has-pic" id="heroBg">
+  <div class="bgpic" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="assets/scenes/hero-p.webp"><img src="assets/scenes/hero-w.webp" alt="" fetchpriority="high"></picture></div>
   <div class="wrap hero">
     <div class="h-text">
       <div class="kicker"><span class="hi">🚩 जय श्री राम</span><span class="en" style="font-style:normal;color:inherit">· Sankatmochan Hanumanverse</span></div>
@@ -770,7 +932,7 @@ html[data-lang="en"] .bead .en{font-size:1em;color:inherit}
       <div class="stats">
         <div><b class="js-count">51</b><span class="hi">रील्स</span> <span class="en">reels</span></div>
         <div><b>4,000+</b><span class="hi">भक्त परिवार</span> <span class="en">followers</span></div>
-        <div><b><span class="hi">४०</span><span class="en" style="font:inherit;color:inherit">40</span></b><span class="hi">दिन की चालीसा यात्रा</span> <span class="en">day Chalisa series</span></div>
+        <div><b><span class="hi">४०</span><span class="en">40</span></b><span class="hi">दिन की चालीसा यात्रा</span> <span class="en">day Chalisa series</span></div>
       </div>
     </div>
     <a class="medal js-ig" href="#" target="_blank" rel="noopener" aria-label="Instagram">
@@ -778,6 +940,7 @@ html[data-lang="en"] .bead .en{font-size:1em;color:inherit}
       <svg class="m-ring r1" viewBox="-300 -300 600 600" aria-hidden="true" id="ring1"></svg>
       <svg class="m-ring r2" viewBox="-300 -300 600 600" aria-hidden="true" id="ring2"></svg>
       <img src="assets/hanuman-portrait.webp" width="900" height="900" alt="हनुमान जी, हृदय में सीता राम · Hanuman with Sita and Ram in his heart">
+      <img class="h-bal" src="assets/scenes/f-bal.webp" alt="">
       <span class="m-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span class="js-handle">@yourhandle</span></span>
     </a>
   </div>
@@ -786,7 +949,8 @@ html[data-lang="en"] .bead .en{font-size:1em;color:inherit}
 
   <div class="marquee" aria-hidden="true"><div id="marq"></div></div>
 
-  <section id="yatra">
+  <section id="yatra" class="has-pic">
+    <div class="bgpic" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="assets/scenes/river-p.webp"><img src="assets/scenes/river-w.webp" alt="" loading="lazy"></picture></div>
     <div class="wrap yatra">
       <div class="phone-stage">
         <div class="rays"></div><div class="halo"></div>
@@ -795,7 +959,7 @@ html[data-lang="en"] .bead .en{font-size:1em;color:inherit}
           <div class="tap"><span class="t" id="heroTitle"></span><span class="play-dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
         </div>
       </div>
-      <div>
+      <div class="y-panel">
         <div class="kicker"><span class="hi">नई शृंखला</span><span class="en" style="font-style:normal;color:inherit">· New series</span></div>
         <h2><span class="hi">४० दिन की चालीसा यात्रा</span><span class="en">40 days of the Hanuman Chalisa</span></h2>
         <p><span class="hi">हर रील में चालीसा की पंक्तियों का सरल अर्थ। जो दीये जल चुके हैं, उन पर टैप कीजिए।</span> <span class="en">The Chalisa explained line by line, one reel at a time. Tap a lit lamp to watch that day.</span></p>
@@ -832,7 +996,8 @@ html[data-lang="en"] .bead .en{font-size:1em;color:inherit}
     </div>
   </section>
 
-  <section id="stories" style="padding-top:20px">
+  <section id="stories" class="has-pic">
+    <div class="bgpic" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="assets/scenes/forest-p.webp"><img src="assets/scenes/forest-w.webp" alt="" loading="lazy"></picture></div>
     <div class="wrap">
       <div class="sec-head">
         <div class="rule"><i></i></div>
@@ -852,7 +1017,7 @@ html[data-lang="en"] .bead .en{font-size:1em;color:inherit}
       </div>
 
       <div class="votd reveal" id="votd">
-        <div class="art"><img id="votdImg" src="assets/art/glow.jpg" alt=""></div>
+        <div class="art" id="votdArt" aria-hidden="true"></div>
         <div class="txt">
           <span class="dayflag" id="dayflag" hidden></span>
           <span class="lbl"><span class="hi">आज की चौपाई</span> <span class="en">· Verse of the day</span></span>
@@ -911,7 +1076,7 @@ html[data-lang="en"] .bead .en{font-size:1em;color:inherit}
           <div>
             <div class="thali-wrap">
               <div class="halo2"></div>
-              <div class="bgimg"><img src="assets/art/glow.jpg" alt=""></div>
+              <div class="bgimg"><img src="assets/scenes/heaven-p.webp" alt="" loading="lazy"></div>
               <div class="emblem" id="emblem"></div>
               <svg class="thali" id="thali" viewBox="0 0 200 200" aria-hidden="true">
                 <defs>
@@ -952,7 +1117,7 @@ html[data-lang="en"] .bead .en{font-size:1em;color:inherit}
       <!-- MANTRA -->
       <div class="panel" id="p-mantra" role="tabpanel">
         <div class="mbanner">
-          <img src="assets/art/shore.jpg" alt="">
+          <img src="assets/scenes/river-w.webp" alt="" loading="lazy">
           <div><div class="om">ॐ</div><p style="margin-top:8px"><span class="hi">कार्ड पर टैप करें — अर्थ जानें</span> <span class="en">Tap a card to reveal its meaning</span></p></div>
         </div>
         <div class="mgrid" id="mgrid"></div>
@@ -1074,7 +1239,10 @@ html[data-lang="en"] .bead .en{font-size:1em;color:inherit}
     </div>
   </section>
 
-  <div class="shloka">
+  <div class="shloka has-pic" id="shloka">
+    <div class="bgpic" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="assets/scenes/calm-p.webp"><img src="assets/scenes/calm-w.webp" alt="" loading="lazy"></picture></div>
+    <div class="water" id="water"></div>
+    <button class="btn btn-gold d-add" id="dAdd">🪔 <span class="hi">एक दीया बहाइए</span><span class="en" style="color:inherit">Float a diya</span></button>
     <div class="wrap reveal">
       <div class="rule"><i></i></div>
       <blockquote>यदा यदा हि धर्मस्य ग्लानिर्भवति भारत।<br>अभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम्॥</blockquote>
@@ -1353,7 +1521,7 @@ $("#kidsGrid").innerHTML=REELS.map((r,i)=>isKid(r)?cardHtml(r,i):"").join("");
 layGrid();
 /* chalisa path: lit lamps are days that have a reel */
 $("#beads").innerHTML=Array.from({length:40},(_,k)=>{const i=REELS.findIndex(r=>r.id==="hanuman-chalisa-din-"+(k+1));
-  const t=bi(toDeva(k+1),k+1), r=REELS[i]; return i>-1?`<button class="bead lit" data-i="${i}" title="${r.lineHi} · ${r.lineEn}" aria-label="Day ${k+1}: ${r.lineEn}">${t}</button>`:`<span class="bead">${t}</span>`}).join("");
+  const t=bi(toDeva(k+1),k+1), r=REELS[i]; return i>-1?`<button class="bead lit" style="--k:${k}" data-i="${i}" title="${r.lineHi} · ${r.lineEn}" aria-label="Day ${k+1}: ${r.lineEn}">${t}</button>`:`<span class="bead">${t}</span>`}).join("");
 $("#beads").addEventListener("click",e=>{const b=e.target.closest(".lit"); if(b)openPlayer(+b.dataset.i)});
 /* folk-art rings around the portrait */
 (()=>{const S=(n,f)=>Array.from({length:n},(_,i)=>`<g transform="rotate(${i*360/n})">${f(i)}</g>`).join("");
@@ -1546,7 +1714,32 @@ const JAPA_M = ["जय श्री राम","ॐ हं हनुमते �
 const STORY_IDEAS = ["लंका दहन","संजीवनी बूटी","बाल हनुमान और सूर्य","राम सेतु","अहिरावण वध","हनुमान और भीम","शबरी के बेर","केवट की भक्ति","ध्रुव की तपस्या","सावित्री और सत्यवान"];
 
 const lines = s => s.split("|");
-const artFor = i => { const n=i-1; if(i<2||i===42) return "glow"; if(n===9||n===10) return "lanka"; if(n===11||n===19) return "fly"; if(n===18) return "shore"; if(n===16||n===17) return "army"; return ["rise","glow","forest","rise"][n%4]; };
+/* scene = [painting, figure]; each chaupai gets the scene that matches its meaning */
+const SCENES={bless:["valley","bless"],heaven:["heaven","bless"],vayu:["himalaya","vayu"],run:["forest","run"],namaste:["lake","namaste"],ram:["valley","ram"],ramlake:["river","ram"],
+  sun:["sun","bal"],leap:["sea","leap"],lanka:["night","run"],setu:["setu","write"],pancha:["flames","pancha"],panchaday:["sun","pancha"],shiv:["himalaya","namaste"],river:["river","namaste"]};
+const CH_SC=["heaven","namaste","bless","vayu","run","heaven","run","shiv","setu","ram","lanka","lanka","ramlake","ram","ramlake","heaven","heaven","ram","leap","sun","leap","run","river","bless","pancha","pancha","bless","namaste","ramlake","heaven","sun","run","heaven","river","ram","ramlake","shiv","run","bless","namaste","river","ram","ramlake"];
+const artFor=i=>CH_SC[i]||"bless";
+const sceneEl=k=>{ const [b,f]=SCENES[k], d=document.createElement("div"); d.className="scn"; d.dataset.s=k;
+  d.innerHTML=`<picture><source media="(max-width:700px)" srcset="assets/scenes/${b}-p.webp"><img class="s-bg" src="assets/scenes/${b}-w.webp" alt=""></picture><img class="s-fig" data-f="${f}" src="assets/scenes/f-${f}.webp" alt="">`; return d; };
+function showScene(box,k){ if(box.dataset.cur===k) return; box.dataset.cur=k; const n=sceneEl(k); box.appendChild(n);
+  const ready=Promise.all([...n.querySelectorAll("img")].map(m=>m.decode().catch(()=>{})));
+  ready.then(()=>{ if(box.dataset.cur!==k){ n.remove(); return; } n.classList.add("on"); const old=[...box.children].filter(c=>c!==n); setTimeout(()=>old.forEach(c=>c.remove()),1150); }); }
+/* run once when an element comes near the screen */
+const near=(el,fn,m="500px")=>{ const o=new IntersectionObserver(e=>{ if(e.some(x=>x.isIntersecting)){ o.disconnect(); fn(); } },{rootMargin:m}); o.observe(el); };
+/* paintings follow the pointer a little */
+if(matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").matches) ["#heroBg","#votd","#reader"].forEach(q=>{ const el=$(q);
+  el.addEventListener("pointermove",e=>{ const r=el.getBoundingClientRect(); el.style.setProperty("--px",((e.clientX-r.left)/r.width*2-1).toFixed(2)); el.style.setProperty("--py",((e.clientY-r.top)/r.height*2-1).toFixed(2)); });
+  el.addEventListener("pointerleave",()=>{ el.style.setProperty("--px",0); el.style.setProperty("--py",0); }); });
+near($("#beads"),()=>$("#beads").classList.add("go"),"-80px");
+/* diyas on the water */
+(()=>{ const w=$("#water"); let n=0;
+  const add=(x,y)=>{ const s=.45+y/100*.95, d=document.createElement("div"); d.className="diya"; d.style.cssText=`left:${x}%;top:${y}%;--s:${s.toFixed(2)};--t:${(5+Math.random()*4).toFixed(1)}s;z-index:${Math.round(y)}`;
+    d.innerHTML='<svg viewBox="0 0 100 62"><path d="M4 34C8 56 28 62 50 62s42-6 46-28c-14 8-78 8-92 0Z" fill="#b4431c"/><path d="M4 34c14 8 78 8 92 0-10-7-82-7-92 0Z" fill="#ffb03a"/><path d="M16 46q34 12 68 0" stroke="#ffd257" stroke-width="3" fill="none" stroke-dasharray="2 6" stroke-linecap="round"/><g class="fl"><path d="M50-2C60 12 62 22 50 34 38 22 40 12 50-2Z" fill="#ff8a1f"/><path d="M50 10c6 9 6 16 0 23-6-7-6-14 0-23Z" fill="#fff3b0"/></g></svg>';
+    w.appendChild(d); if(++n>16) w.firstElementChild.remove(); };
+  [[14,30],[33,62],[62,24],[74,66],[90,38]].forEach(a=>add(...a));
+  w.onclick=e=>{ const r=w.getBoundingClientRect(); add((e.clientX-r.left)/r.width*100,Math.max(12,(e.clientY-r.top)/r.height*100)); };
+  $("#dAdd").onclick=()=>add(8+Math.random()*84,16+Math.random()*56);
+})();
 const kindLabel = i => (i<2||i===42) ? bi("दोहा","Doha") : bi("चौपाई "+toDeva(i-1)+" / ४०","Chaupai "+(i-1)+" / 40");
 const store = { get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}} };
 
@@ -1588,8 +1781,10 @@ $("#bell").onclick=ring;
 
 /* ---------- verse of the day ---------- */
 (()=>{ const now=new Date(), doy=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5), i=2+(doy%40), v=CHALISA[i];
-  $("#votdV").innerHTML=lines(v.t).join("<br>"); $("#votdM").textContent=v.e; $("#votdImg").src=`assets/art/${artFor(i)}.jpg`;
+  $("#votdV").innerHTML=lines(v.t).join("<br>"); $("#votdM").textContent=v.e;
   const d=now.getDay(), f=$("#dayflag");
+  /* one scene for each weekday: Sun surya, Mon Himalaya, Tue Hanuman ji, Wed forest, Thu Ram, Fri heaven, Sat Panchmukhi */
+  near($("#votd"),()=>showScene($("#votdArt"),["sun","shiv","bless","run","ramlake","heaven","panchaday"][d]));
   if(d===2){ f.hidden=false; f.innerHTML=bi("🚩 आज मंगलवार है — बजरंगबली का दिन","🚩 Tuesday — Hanuman ji's day"); }
   else if(d===6){ f.hidden=false; f.innerHTML=bi("🚩 आज शनिवार है — हनुमान जी की विशेष पूजा","🚩 Saturday — special day of Hanuman puja"); }
   $("#votdWa").href="https://wa.me/?text="+encodeURIComponent(`🙏 आज की चौपाई\n\n${lines(v.t).join("\n")}\n\n${v.e}\n\n🚩 ${SITE_URL}`);
@@ -1633,7 +1828,7 @@ const BAJRANG = [
  {t:"धूप देय जो जपै हमेसा।|ताके तन नहिं रहै कलेसा॥",e:"Whoever offers incense and chants it always — no suffering remains in their body."},
  {k:"doha",t:"उर प्रतीति दृढ़, सरन ह्वै, पाठ करै धरि ध्यान।|बाधा सब हर, करैं सब काम सफल हनुमान॥",e:"With firm faith in the heart, taking refuge and reciting with focus — Hanuman removes every obstacle and makes every task succeed."}
 ];
-const bajArt = i => { if(i===0||i===BAJRANG.length-1) return "glow"; if(i===3) return "fly"; if(i>=4&&i<=8) return "lanka"; if(i===10) return "rise"; return ["rise","army","forest","glow","shore"][i%5]; };
+const bajArt = i => (["heaven","ram","run","leap","lanka","ramlake","run","lanka","lanka","namaste","ram","bless"][i])||(i===BAJRANG.length-1?"bless":["pancha","run","sun","shiv","heaven","ram","setu"][i%7]);
 const bajKind = i => (i===0||i===BAJRANG.length-1) ? bi("दोहा","Doha") : bi("चौपाई "+toDeva(i)+" / ३२","Chaupai "+i+" / 32");
 const TEXTS = {
   chalisa:{hi:"श्री हनुमान चालीसा",en:"Shri Hanuman Chalisa",v:CHALISA,art:artFor,kind:kindLabel,num:i=>(i<2||i===42)?"दोहा":toDeva(i-1)},
@@ -1725,10 +1920,10 @@ const AARTIS = {
 let T="chalisa", ci=0, auto=null, fs=store.get("hv-fs",1);
 const curT=()=>TEXTS[T];
 const reader=$("#reader");
-$("#rBgs").innerHTML=["glow","rise","fly","shore","army","forest","lanka"].map(a=>`<img data-a="${a}" src="assets/art/${a}.jpg" alt="" loading="lazy">`).join("");
+let rNear=false; near(reader,()=>{ rNear=true; showScene($("#rBgs"),curT().art(ci)); });
 reader.style.setProperty("--fs",fs);
 function go(i){ const t=curT(); ci=Math.max(0,Math.min(t.v.length-1,i)); const v=t.v[ci];
-  document.querySelectorAll("#rBgs img").forEach(im=>im.classList.toggle("on",im.dataset.a===t.art(ci)));
+  if(rNear) showScene($("#rBgs"),t.art(ci));
   $("#rNum").innerHTML=t.kind(ci);
   let k=0; $("#rVerse").innerHTML=lines(v.t).map(l=>l.split(" ").map(w=>`<span class="w" style="animation-delay:${(k++)*0.075}s">${w}</span>`).join(" ")).join("<br>");
   const m=$("#rMean"); m.textContent=v.e; m.style.animation="none"; void m.offsetWidth; m.style.animation="";
