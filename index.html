@@ -41,7 +41,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 html[data-lang="hi"] .en{display:none!important}
 html[data-lang="en"] .hi{display:none!important}
 .en{font-family:var(--en);color:#d6c3a3}
-html[data-lang="en"] .en{font-style:normal;color:var(--ink)}
+:where(html[data-lang="en"]) .en{font-style:normal;color:var(--ink)}
 .pair{display:flex;flex-direction:column;gap:.15em}
 
 /* embers */
@@ -861,6 +861,12 @@ footer{background:#4d1040;color:#f1d3dd}footer .en{color:inherit}
 @media (max-width:520px){.hero .stats b,.hero .stats b span{font-size:1.65rem}.beads{row-gap:13px}}
 @media (prefers-reduced-motion:reduce){.scn .s-fig[data-f]{translate:none}.scn .s-bg{translate:none}}
 @media (prefers-reduced-motion:reduce) and (max-width:900px){.scn .s-fig[data-f],.votd .art .s-fig[data-f],.reader .bgs .scn img.s-fig[data-f]{transform:translateX(-50%)}}
+/* English-only mode: headings get full size and the section's heading colour */
+html[data-lang="en"] :is(.sec-head h2,.yatra h2,.s-text h3,.follow h2) .en{font-size:.82em;color:inherit;margin-top:0;line-height:1.2}
+html[data-lang="en"] :is(.sbox h3,.pill h4,.gcard b,.gcard h3) .en{font-size:1em;color:inherit}
+html[data-lang="en"] .hero h1 .en{font-size:.78em;margin-top:0;color:#ffd257}
+.pill{background:linear-gradient(180deg,#0c5f69,#084e59)}.pill .en{color:#fff0d6}.pill h4 .en{color:inherit}
+.mface.front{background:radial-gradient(circle at 50% 0%,rgba(255,150,50,.2),transparent 60%),linear-gradient(160deg,#0c5f69,#084e59)}.mface .en{color:#fff0d6}
 </style>
 </head>
 <body>
@@ -918,7 +924,7 @@ footer{background:#4d1040;color:#f1d3dd}footer .en{color:inherit}
   <div class="bgpic" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="assets/scenes/hero-p.webp"><img src="assets/scenes/hero-w.webp" alt="" fetchpriority="high"></picture></div>
   <div class="wrap hero">
     <div class="h-text">
-      <div class="kicker"><span class="hi">🚩 जय श्री राम</span><span class="en" style="font-style:normal;color:inherit">· Sankatmochan Hanumanverse</span></div>
+      <div class="kicker"><span class="hi">🚩 जय श्री राम</span><span class="en" style="font-style:normal;color:inherit"><span class="hi">· </span>Sankatmochan Hanumanverse</span></div>
       <h1><span class="hi">हर कथा में<br><em>एक दीया।</em></span><span class="en">A lamp lit in every story.</span></h1>
       <p class="lead">
         <span class="hi">हनुमान चालीसा का अर्थ, नाम जप और पुराणों की अमर कथाएँ। लोक-कला, एनिमेशन और आवाज़ के साथ, बस एक मिनट में।</span>
@@ -960,7 +966,7 @@ footer{background:#4d1040;color:#f1d3dd}footer .en{color:inherit}
         </div>
       </div>
       <div class="y-panel">
-        <div class="kicker"><span class="hi">नई शृंखला</span><span class="en" style="font-style:normal;color:inherit">· New series</span></div>
+        <div class="kicker"><span class="hi">नई शृंखला</span><span class="en" style="font-style:normal;color:inherit"><span class="hi">· </span>New series</span></div>
         <h2><span class="hi">४० दिन की चालीसा यात्रा</span><span class="en">40 days of the Hanuman Chalisa</span></h2>
         <p><span class="hi">हर रील में चालीसा की पंक्तियों का सरल अर्थ। जो दीये जल चुके हैं, उन पर टैप कीजिए।</span> <span class="en">The Chalisa explained line by line, one reel at a time. Tap a lit lamp to watch that day.</span></p>
         <div class="beads" id="beads"></div>
@@ -1020,7 +1026,7 @@ footer{background:#4d1040;color:#f1d3dd}footer .en{color:inherit}
         <div class="art" id="votdArt" aria-hidden="true"></div>
         <div class="txt">
           <span class="dayflag" id="dayflag" hidden></span>
-          <span class="lbl"><span class="hi">आज की चौपाई</span> <span class="en">· Verse of the day</span></span>
+          <span class="lbl"><span class="hi">आज की चौपाई</span> <span class="en"><span class="hi">· </span>Verse of the day</span></span>
           <div class="v" id="votdV"></div>
           <div class="m en" id="votdM"></div>
           <div class="row-btns">
@@ -1108,7 +1114,7 @@ footer{background:#4d1040;color:#f1d3dd}footer .en{color:inherit}
             </div>
           </div>
           <div>
-            <div class="lbl" id="aLbl" style="margin-bottom:10px"><span class="hi">आरती कीजै हनुमान लला की</span> <span class="en">· Aarti of Hanuman ji</span></div>
+            <div class="lbl" id="aLbl" style="margin-bottom:10px"><span class="hi">आरती कीजै हनुमान लला की</span> <span class="en"><span class="hi">· </span>Aarti of Hanuman ji</span></div>
             <div class="al-list" id="alist"></div>
           </div>
         </div>
@@ -1134,7 +1140,7 @@ footer{background:#4d1040;color:#f1d3dd}footer .en{color:inherit}
             </div>
           </div>
           <div>
-            <div class="lbl"><span class="hi">अभी जप रहे हैं</span> <span class="en">· Now chanting</span></div>
+            <div class="lbl"><span class="hi">अभी जप रहे हैं</span> <span class="en"><span class="hi">· </span>Now chanting</span></div>
             <div class="jm-now" id="jNow"></div>
             <p><span class="hi">बीच में हनुमान जी पर टैप करें — हर टैप एक मनका। १०८ पूरे होने पर एक माला।</span> <span class="en">Tap Hanuman ji in the centre for each chant. 108 beads make one mala.</span></p>
             <div class="jchips" id="jchips"></div>
